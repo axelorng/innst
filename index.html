@@ -81,6 +81,51 @@ body{margin:0;background:#EEF3F7}
 a{color:#0F1B2A}a:hover{color:#3A4A5C}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
+.vg-grid{max-width:1200px;margin:0 auto;padding:96px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:56px;align-items:start}
+.vg-form{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.vg-label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500}
+.vg-input{font:inherit;font-weight:400;color:#0F1B2A;padding:12px 14px;border:1px solid #C3D1DE;border-radius:8px;min-height:48px;box-sizing:border-box;background:#FFFFFF}
+.vg-input:focus-visible,.vg-takki:focus-visible,.vg-cta:focus-visible{outline:2px solid #C8361B;outline-offset:2px}
+.vg-check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:#3A4A5C;cursor:pointer}
+.vg-check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#C8361B}
+.vg-takki{font:inherit;font-weight:600;background:#C8361B;color:#FFFFFF;border:0;padding:14px 24px;border-radius:8px;min-height:52px;cursor:pointer;align-self:flex-start}
+.vg-takki:hover{background:#A92C15}
+.vg-takki[disabled]{opacity:.6;cursor:progress}
+.vg-villa{margin:0;color:#A92C15;font-weight:600;font-size:15px}
+.vg-kort{background:#0F1B2A;color:#EEF3F7;border-radius:20px;padding:32px;min-height:360px;box-sizing:border-box}
+.vg-tomt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:12px 0}
+.vg-hringur{position:relative;width:140px;height:140px}
+.vg-hringur svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vg-hringur span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Manrope,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:1}
+.vg-hringur small{font-size:14px;font-weight:600;letter-spacing:0;color:#A3B3C6;margin-top:4px}
+.vg-tomt .vg-hringur svg circle{stroke:#24384F}
+.vg-tomt .vg-hringur span{color:#4F6580}
+.vg-flokkar-tomt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;color:#A3B3C6;font-size:15px}
+.vg-hleður-titill{margin:0 0 20px;font-family:Manrope,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;word-break:break-word}
+.vg-skref{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;color:#7F93AA}
+.vg-skref li{display:flex;gap:12px;align-items:flex-start}
+.vg-skref li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid currentColor}
+.vg-skref li[data-stada="i-gangi"]{color:#EEF3F7}
+.vg-skref li[data-stada="i-gangi"]::before{border-color:#C8361B;animation:vg-puls 1s ease-in-out infinite}
+.vg-skref li[data-stada="buid"]{color:#CDD7E2}
+.vg-skref li[data-stada="buid"]::before{background:#5FD9A0;border-color:#5FD9A0}
+@keyframes vg-puls{50%{transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.vg-skref li::before{animation:none!important}}
+.vg-topp{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-bottom:24px}
+.vg-topp h3{margin:0;font-family:Manrope,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.vg-topp p{margin:6px 0 0;color:#A3B3C6;font-size:15px;word-break:break-word}
+.vg-flokkar{display:flex;flex-direction:column;gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.vg-flokkur{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.vg-flokkur b{font-weight:700}
+.vg-sula{grid-column:1/-1;height:8px;border-radius:99px;background:#24384F;overflow:hidden}
+.vg-sula i{display:block;height:100%;border-radius:99px}
+.vg-atridi{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5}
+.vg-atridi li{display:flex;gap:10px;align-items:flex-start}
+.vg-atridi svg{flex:none;margin-top:3px}
+.vg-cta-box{margin-top:24px;padding-top:24px;border-top:1px solid #24384F;display:flex;flex-direction:column;gap:12px}
+.vg-cta{align-self:flex-start;background:#EEF3F7;color:#08111D;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;border:0;font:inherit;font-weight:600;cursor:pointer}
+.vg-cta:hover{background:#FFFFFF;color:#08111D}
+.vg-smatt{margin:0;color:#7F93AA;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -96,6 +141,7 @@ details summary::-webkit-details-marker{display:none}
 <div class="nav-hlekkir" id="valmynd">
 <a hidden href="#verkefni">Verkin</a>
 <a href="#verd">Verð</a>
+<a href="#vefgreining">Vefgreining</a>
 <a href="#ferlid">Ferlið</a>
 <a href="#kjarninn">Kjarninn</a>
 <a href="#spurningar">Spurningar</a>
@@ -402,6 +448,54 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
+<!-- VEFGREINING -->
+<section id="vefgreining" style="background: #FFFFFF">
+<div class="vg-grid">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.03em">Fáðu einkunn fyrir vefinn þinn</h2>
+<p style="margin: 0; color: #3A4A5C">Frí vefgreining á hálfri mínútu. Við mælum hraða, sýnileika á Google, hvernig vefurinn virkar í síma og öryggi.</p>
+<form id="vg-form" name="vefgreining" method="POST" action="/takk" data-netlify="true" netlify-honeypot="vg-ruslpostur" novalidate class="vg-form">
+<input type="hidden" name="form-name" value="vefgreining">
+<input type="hidden" name="subject" value="Ný vefgreining á innst.is (%{submissionId})">
+<input type="hidden" name="uppruni" value="beint">
+<input type="hidden" name="einkunn" value="">
+<input type="hidden" name="nidurstodur" value="">
+<p style="position: absolute; left: -9999px" aria-hidden="true"><label>Ekki fylla út <input name="vg-ruslpostur" tabindex="-1" autocomplete="off"></label></p>
+<label class="vg-label">Vefslóð
+<input class="vg-input" type="text" name="vefur" required inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="dæmi.is">
+</label>
+<label class="vg-label">Netfang
+<input class="vg-input" type="email" name="email" required autocomplete="email" placeholder="nafn@fyrirtaeki.is">
+</label>
+<label class="vg-check">
+<input type="checkbox" name="tilbod" value="já">
+<span>Já, þið megið hafa samband við mig með tilboð í að laga vefinn.</span>
+</label>
+<button type="submit" class="vg-takki">Greina vefinn</button>
+<p class="vg-villa" role="alert" hidden></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4F5E6E">Niðurstaðan birtist strax. Netfangið notum við til að senda þér nánari greiningu. Nánar í <a href="/personuvernd">persónuverndarstefnu</a>.</p>
+</form>
+</div>
+
+<div class="vg-kort" id="vg-nidurstada" aria-live="polite">
+<div class="vg-tomt" data-vg="tomt">
+<div class="vg-hringur"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#DDE6EE" stroke-width="10"></circle></svg><span>?</span></div>
+<p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">Einkunnin birtist hér</p>
+<ul class="vg-flokkar-tomt"><li>Hraði í síma</li><li>Sýnileiki á Google</li><li>Sími og aðgengi</li><li>Öryggi og traust</li></ul>
+</div>
+<div data-vg="hledur" hidden>
+<p class="vg-hleður-titill">Greini <span data-vg="len"></span>…</p>
+<ol class="vg-skref">
+<li data-skref="1">Sæki vefinn</li>
+<li data-skref="2">Mæli hraða í síma, það tekur um 20–30 sekúndur</li>
+<li data-skref="3">Reikna einkunn</li>
+</ol>
+</div>
+<div data-vg="nidurstada" hidden></div>
+</div>
+</div>
+</section>
+
 <!-- 03 PROCESS -->
 <section id="ferlid" style="background: #13233A; color: #EEF3F7">
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
@@ -624,7 +718,145 @@ details summary::-webkit-details-marker{display:none}
   if(q.get('utm_source')){v=[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join(' / ');}
   else if(document.referrer){try{var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)v='vísað frá '+h;}catch(e){}}
   try{if(v)sessionStorage.setItem(k,v);else v=sessionStorage.getItem(k);}catch(e){}
-  var f=document.querySelector('input[name="uppruni"]'); if(f&&v)f.value=v.slice(0,120);
+  if(v)document.querySelectorAll('input[name="uppruni"]').forEach(function(f){f.value=v.slice(0,120);});
+})();
+</script>
+<script>
+/* Vefgreining: sækir fljótlegar prófanir úr /api/vefgreining, mælir hraða í síma með Google PageSpeed,
+   reiknar einkunn og birtir hana. Sendir svo vefslóð, netfang og einkunn sem Netlify-form („vefgreining“).
+   Án JavaScript sendist formið venjulega og við greinum vefinn handvirkt. */
+(function(){
+  var form=document.getElementById('vg-form'); if(!form||!window.fetch)return;
+  var kort=document.getElementById('vg-nidurstada');
+  var hluti=function(n){return kort.querySelector('[data-vg="'+n+'"]');};
+  var villa=form.querySelector('.vg-villa'), takki=form.querySelector('.vg-takki');
+  var sent=false, gogn=null;
+
+  function syna(n){['tomt','hledur','nidurstada'].forEach(function(x){hluti(x).hidden=(x!==n);});}
+  function skref(nr){kort.querySelectorAll('.vg-skref li').forEach(function(li){var s=+li.getAttribute('data-skref');li.setAttribute('data-stada',s<nr?'buid':(s===nr?'i-gangi':''));});}
+  function synaVillu(t){villa.textContent=t;villa.hidden=!t;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function litur(e){return e>=90?'#5FD9A0':e>=70?'#E8C468':e>=50?'#E8934A':'#E2563B';}
+  function merking(e){return e>=90?'Mjög gott':e>=70?'Ágætt, en má bæta':e>=50?'Þarf lagfæringar':'Þarfnast endurbóta';}
+  var takmarka=function(x){return Math.max(0,Math.min(100,Math.round(x)));};
+
+  function senda(){
+    if(sent||!gogn)return; sent=true;
+    var body=new URLSearchParams(new FormData(form)).toString();
+    try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body,keepalive:true});}
+    catch(e){try{navigator.sendBeacon('/',new Blob([body],{type:'application/x-www-form-urlencoded'}));}catch(e2){}}
+  }
+  window.addEventListener('pagehide',senda);
+
+  function psi(slod,lykill){
+    var q='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&locale=is&url='+encodeURIComponent(slod)+
+      '&category=performance&category=seo&category=accessibility&category=best-practices'+(lykill?'&key='+encodeURIComponent(lykill):'');
+    var c=new AbortController(); var t=setTimeout(function(){c.abort();},70000);
+    return fetch(q,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('psi '+r.status);return r.json();})
+      .then(function(j){var k=j.lighthouseResult&&j.lighthouseResult.categories||{},a=j.lighthouseResult&&j.lighthouseResult.audits||{};
+        var s=function(n){return k[n]&&typeof k[n].score==='number'?Math.round(k[n].score*100):null;};
+        return {hradi:s('performance'),seo:s('seo'),adgengi:s('accessibility'),venjur:s('best-practices'),
+          lcp:(a['largest-contentful-paint']&&a['largest-contentful-paint'].displayValue||'').replace(/\s*\.$/,'')};})
+      .catch(function(){clearTimeout(t);return null;});
+  }
+
+  function reikna(p,g){
+    var vandi=[],gott=[];
+    var v=function(stig,t){vandi.push({stig:stig,t:t});};
+    // Sýnileiki á Google (eigin prófanir)
+    var seo=0;
+    if(p.titillLengd>=10&&p.titillLengd<=65)seo+=20;else if(p.titillLengd>0){seo+=10;v(1,'Titill síðunnar er '+(p.titillLengd<10?'of stuttur':'of langur')+' fyrir leitarniðurstöður Google.');}else v(2,'Síðan hefur engan titil, sem er það fyrsta sem Google sýnir.');
+    if(p.lysingLengd>=50&&p.lysingLengd<=170){seo+=20;gott.push('Lýsing fyrir Google er til staðar.');}else if(p.lysingLengd>0){seo+=10;v(1,'Lýsingin fyrir Google er '+(p.lysingLengd<50?'of stutt':'of löng')+'.');}else v(2,'Engin lýsing fyrir Google. Google velur þá sjálft texta undir leitarniðurstöðuna.');
+    if(p.h1===1)seo+=15;else if(p.h1>1){seo+=8;v(1,'Síðan hefur '+p.h1+' aðalfyrirsagnir (h1) en ætti að hafa eina.');}else v(2,'Síðan hefur enga aðalfyrirsögn (h1), sem hjálpar Google að skilja hvað hún fjallar um.');
+    if(p.tungumal)seo+=10;else v(1,'Tungumál síðunnar er ekki skilgreint.');
+    if(p.canonical)seo+=5;
+    if(p.ogMynd)seo+=10;else v(1,'Engin mynd birtist þegar vefnum er deilt á Facebook eða í skilaboðum.');
+    if(p.sitemap)seo+=10;else v(1,'Ekkert vefkort (sitemap.xml) sem segir Google hvaða síður eru til.');
+    if(p.robotsTxt)seo+=5;
+    if(p.skipulagdGogn)seo+=5;
+    if(p.noindex){seo=Math.min(seo,20);v(3,'Vefurinn biður Google um að sýna sig ekki í leitarniðurstöðum (noindex).');}
+    var google=g&&g.seo!=null?takmarka((seo+g.seo)/2):takmarka(seo);
+    if(g&&g.seo!=null&&g.seo<80)v(2,'Google gefur vefnum '+g.seo+' af 100 fyrir leitarvélabestun.');
+
+    // Hraði
+    var hradi;
+    if(g&&g.hradi!=null){hradi=g.hradi;
+      if(hradi<50)v(3,'Vefurinn er hægur í síma ('+hradi+' af 100)'+(g.lcp?', aðalefnið birtist eftir '+g.lcp:'')+'. Margir fara áður en hann opnast.');
+      else if(hradi<90)v(2,'Hraðinn í síma er '+hradi+' af 100'+(g.lcp?' og aðalefnið birtist eftir '+g.lcp:'')+'. Það má gera betur.');
+      else gott.push('Vefurinn opnast hratt í síma.');
+    }else{hradi=100;if(p.svartimiMs>600)hradi-=Math.min(40,(p.svartimiMs-600)/40);if(p.staerdKb>500)hradi-=Math.min(30,(p.staerdKb-500)/50);hradi=takmarka(hradi);}
+    if(p.svartimiMs>1500)v(2,'Netþjónninn er seinn að svara ('+(p.svartimiMs/1000).toFixed(1).replace('.',',')+' sek.) áður en nokkuð birtist.');
+
+    // Sími og aðgengi
+    var simi;
+    if(!p.viewport)v(3,'Vefurinn er ekki aðlagaður að síma. Hann birtist smár og erfitt er að lesa hann.');
+    if(g&&g.adgengi!=null){simi=Math.round(g.adgengi*0.6+(p.viewport?40:0));if(g.adgengi<80)v(2,'Aðgengi fær '+g.adgengi+' af 100, t.d. litaskil, merkingar eða stærð hnappa.');}
+    else simi=p.viewport?80:20;
+    if(p.myndirAnAlt>0){simi-=Math.min(10,p.myndirAnAlt*2);v(1,p.myndirAnAlt+(p.myndirAnAlt===1?' mynd vantar':' myndir vantar')+' lýsingu (alt-texta) fyrir skjálesara og Google.');}
+    if(p.viewport&&(!g||g.adgengi==null||g.adgengi>=80))gott.push('Vefurinn er aðlagaður að síma.');
+    simi=takmarka(simi);
+
+    // Öryggi og traust
+    var oryggi=(p.https?45:0)+(p.hsts?5:0)+(g&&g.venjur!=null?g.venjur*0.3:25)+((p.form||p.netfang||p.simanumer)?20:0);
+    if(!p.https)v(3,'Vefurinn er ekki með örugga tengingu (https). Vafrar merkja hann „Ekki öruggur“.');else gott.push('Örugg tenging (https).');
+    if(!(p.form||p.netfang||p.simanumer))v(2,'Engin leið til að hafa samband beint af forsíðunni, hvorki form, netfang né sími.');
+    if(g&&g.venjur!=null&&g.venjur<80)v(1,'Google fann tæknileg atriði sem vefurinn ætti að laga ('+g.venjur+' af 100).');
+    oryggi=takmarka(oryggi);
+
+    var heild=takmarka(hradi*0.3+google*0.3+simi*0.2+oryggi*0.2);
+    vandi.sort(function(a,b){return b.stig-a.stig;});
+    return {heild:heild,flokkar:[['Hraði í síma',hradi],['Sýnileiki á Google',google],['Sími og aðgengi',simi],['Öryggi og traust',oryggi]],vandi:vandi,gott:gott,psi:!!g};
+  }
+
+  var TAKN_VANDI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8934A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 17v.5"/><circle cx="12" cy="12" r="10"/></svg>';
+  var TAKN_GOTT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5FD9A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function birta(len,r){
+    var ummal=2*Math.PI*52, l=litur(r.heild);
+    var html='<div class="vg-topp"><div class="vg-hringur"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#24384F" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="'+l+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(ummal*r.heild/100).toFixed(1)+' '+ummal.toFixed(1)+'"/></svg><span>'+r.heild+'<small>af 100</small></span></div>'+
+      '<div><h3 tabindex="-1">'+merking(r.heild)+'</h3><p>Einkunn fyrir '+esc(len)+'</p></div></div>';
+    html+='<ul class="vg-flokkar">'+r.flokkar.map(function(f){return '<li class="vg-flokkur"><span>'+f[0]+'</span><b>'+f[1]+'</b><span class="vg-sula"><i style="width:'+f[1]+'%;background:'+litur(f[1])+'"></i></span></li>';}).join('')+'</ul>';
+    var synd=r.vandi.slice(0,5);
+    if(synd.length){html+='<ul class="vg-atridi">'+synd.map(function(x){return '<li>'+TAKN_VANDI+'<span>'+esc(x.t)+'</span></li>';}).join('')+'</ul>';
+      if(r.vandi.length>synd.length)html+='<p class="vg-smatt">+ '+(r.vandi.length-synd.length)+' atriði í viðbót sem við förum yfir með þér.</p>';}
+    if(r.gott.length)html+='<ul class="vg-atridi" style="margin-top:12px">'+r.gott.slice(0,2).map(function(x){return '<li>'+TAKN_GOTT+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>';
+    html+='<div class="vg-cta-box"><p style="margin:0;font-family:Manrope,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em">'+(r.heild>=90?'Viltu fá enn meira út úr vefnum?':'Viltu að við lögum þetta?')+'</p>'+
+      '<button type="button" class="vg-cta" data-vg="cta">Hafa samband og fá tilboð</button>'+
+      '<p class="vg-smatt">Sjálfvirk greining á forsíðunni'+(r.psi?' með Google PageSpeed':'')+'. Hún gefur góða vísbendingu en ekki heildarmynd.</p></div>';
+    var n=hluti('nidurstada'); n.innerHTML=html; syna('nidurstada');
+    var h=n.querySelector('h3'); if(h)h.focus({preventScroll:true});
+    n.querySelector('[data-vg="cta"]').addEventListener('click',function(){
+      var f=document.getElementById('fyrirspurn'); if(!f)return;
+      var em=f.querySelector('[name="email"]'), sk=f.querySelector('[name="skilabod"]');
+      if(em&&!em.value)em.value=form.querySelector('[name="email"]').value;
+      if(sk&&!sk.value)sk.value='Vefgreining: '+len+' fékk '+r.heild+' af 100. Mig langar í tilboð í að laga vefinn.';
+      f.scrollIntoView({behavior:'smooth',block:'start'});
+      var nafn=f.querySelector('[name="nafn"]'); if(nafn)setTimeout(function(){nafn.focus({preventScroll:true});},400);
+    });
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); synaVillu('');
+    var vefur=form.querySelector('[name="vefur"]'), em=form.querySelector('[name="email"]');
+    if(!vefur.value.trim()){synaVillu('Sláðu inn vefslóð.');vefur.focus();return;}
+    if(!em.value.trim()||!em.checkValidity()){synaVillu('Sláðu inn gilt netfang.');em.focus();return;}
+    sent=false; gogn=null; takki.disabled=true; takki.textContent='Greini…';
+    hluti('len').textContent=vefur.value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');
+    syna('hledur'); skref(1);
+    if(window.matchMedia('(max-width: 900px)').matches)kort.scrollIntoView({behavior:'smooth',block:'start'});
+    var buid=function(){takki.disabled=false;takki.textContent='Greina vefinn';};
+    fetch('/api/vefgreining',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slod:vefur.value})})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var x=new Error(j.villa||'Eitthvað fór úrskeiðis. Reyndu aftur.');x.stada=r.status;throw x;}return j;});})
+      .then(function(j){gogn=j; form.querySelector('[name="vefur"]').value=j.slod; skref(2);
+        return psi(j.slod,j.psiLykill).then(function(g){skref(3);
+          var r=reikna(j.profanir,g);
+          form.querySelector('[name="einkunn"]').value=r.heild+' af 100';
+          form.querySelector('[name="nidurstodur"]').value=r.flokkar.map(function(f){return f[0]+': '+f[1];}).join(' · ')+' | '+r.vandi.slice(0,5).map(function(x){return x.t;}).join(' | ');
+          birta(j.len,r); senda(); buid();});})
+      .catch(function(err){syna('tomt'); synaVillu(err&&err.message&&err.message.length<160?err.message:'Eitthvað fór úrskeiðis. Reyndu aftur.'); buid();
+        // Vefslóð og netfang berast samt, svo við getum greint vefinn handvirkt.
+        if(err&&err.stada!==400){gogn={}; form.querySelector('[name="einkunn"]').value='Sjálfvirk greining tókst ekki'; senda();}});
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d3fbfefe7d34773bc6aa583acd78531"}'></script><!-- End Cloudflare Web Analytics -->

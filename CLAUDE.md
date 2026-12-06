@@ -58,7 +58,7 @@ Vefurinn innst.is selur vandaða, sérforritaða vefi á föstu verði. Vefstofa
 - **Letur:** Manrope 800 í fyrirsögnum (letter-spacing ≈ −0.045em) og Inter í meginmáli.
 
 ### Innihald forsíðu (staðan 25. nóv. 2026, PR #12)
-- **Valmynd:** Verð, Ferlið, Kjarninn og Spurningar.
+- **Valmynd:** Verð, Vefgreining, Ferlið, Kjarninn og Spurningar.
   - Undir 640px breidd: merkið, „Bóka fund“ og valmyndarhnappur í einni línu; hlekkirnir opnast undir. Án JavaScript sjást hlekkirnir alltaf.
   - Hlekkur „Fara í efni“ birtist við Tab og efnið er í `<main id="efni">`.
   - Innri hlekkir og canonical nota slóðir án `.html` (`/personuvernd`, `/skilmalar`).
@@ -71,6 +71,7 @@ Vefurinn innst.is selur vandaða, sérforritaða vefi á föstu verði. Vefstofa
 - **Verð:** „Hversu djúpt viltu fara?“ Flipinn Staðgreiða er sjálfvalinn og Áskrift er falin.
 - **Ferlið:** „Frá yfirborði að kjarna, og aftur upp“, í fjórum skrefum: Yfirborðið, Undir yfirborðið, Kjarninn og Upp á yfirborðið.
 - **Kjarninn:** „Það sem skiptir mestu sést ekki“. Fjórir punktar: Hreinn kóði, Hraði („Opnast á augabragði, líka í símanum uppi á heiði“), Öryggi og Mældur árangur.
+- **Vefgreining** (`#vefgreining`, á eftir Verð, hlekkur í valmynd): frí sjálfvirk greining með einkunn af 100 og hnappi „Hafa samband og fá tilboð“. Bakendi í `netlify/functions/vefgreining.mjs` (`/api/vefgreining`), PageSpeed keyrt í vafranum, niðurstaða send sem Netlify-formið `vefgreining`. Tilboðssamþykki er valfrjálst og ekki forhakað. Nánar í `README.md`.
 - **Algengar spurningar:** verð, lén (skráð hjá ISNIC á nafni viðskiptavinar), eignarhald, breytingar á 14.990 kr./klst., og hvenær þarf fund.
 - **Form:** „Segðu okkur frá fyrirtækinu þínu“, svarað innan sólarhrings.
   - Valmöguleikar: Lendingarsíðu, Fyrirtækjavef, Sérlausn, Sýnileika og Ekki viss enn.

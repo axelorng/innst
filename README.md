@@ -16,6 +16,7 @@ Vefur innst: vandaðar vefsíður fyrir íslensk fyrirtæki.
 - `og-image.png` — myndin sem birtist þegar vefnum er deilt á Facebook, LinkedIn o.fl.
 - `robots.txt`, `sitemap.xml` — fyrir leitarvélar
 - `_redirects` — stuttir hlekkir fyrir samfélagsmiðla: innst.is/ig og innst.is/fb senda á forsíðuna með UTM-merki
+- `netlify/functions/vefgreining.mjs` — bakendi vefgreiningarinnar (slóðin `/api/vefgreining`)
 - `_headers` — skyndiminni: letur í ár (nýtt skráarnafn ef letri er breytt), CSS í dag, myndir í viku
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — tákn fyrir vafra og síma
 - `assets/verkefni/` — skjámyndir af verkefnum
@@ -35,6 +36,21 @@ Netfangsreiturinn heitir `email` (ekki `netfang`) svo Netlify setji netfang við
 Ruslpóstsvörn: falinn reitur (`vefur-ruslpostur`) sem fólk sér ekki en vélmenni fylla út.
 
 Uppruni: falinn reitur (`uppruni`) fyllist úr UTM-merkjum slóðarinnar, t.d. `facebook / prof1 / askrift`, eða úr vefnum sem vísaði á okkur. Án UTM-merkja og tilvísunar stendur `beint`. Notað til að bera saman auglýsingar í A/B-prófunum.
+
+## Vefgreining
+
+Kaflinn `#vefgreining` á forsíðunni er frí vefgreining. Gestur slær inn vefslóð og netfang og fær einkunn af 100 strax á skjáinn.
+
+1. Vafrinn sendir vefslóðina á `/api/vefgreining` (Netlify Function í `netlify/functions/vefgreining.mjs`). Fallið sækir forsíðuna og athugar m.a. https, titil, lýsingu, h1, viewport, tungumál, deilimynd, sitemap, robots, myndir án alt-texta og samskiptaleiðir. Það hleypir ekki á innri vélar (einka-IP, localhost) og fylgir mest 5 tilvísunum.
+2. Vafrinn keyrir svo Google PageSpeed Insights (sími) beint, því það tekur 20–30 sek., lengur en fallið má keyra.
+3. Einkunnin er vegið meðaltal: hraði 30%, sýnileiki á Google 30%, sími og aðgengi 20%, öryggi og traust 20%. Ef PageSpeed svarar ekki er reiknað út frá eigin prófunum.
+4. Vefslóð, netfang, einkunn, helstu atriði, uppruni og hvort gesturinn hakaði við tilboð eru send sem Netlify-formið `vefgreining`. Ef sjálfvirka greiningin bregst (en slóðin er gild) berst formið samt, svo hægt sé að greina handvirkt.
+5. Hnappurinn „Hafa samband og fá tilboð“ fyllir netfang og skilaboð í hafðu-samband formið og færir gestinn þangað.
+
+**Uppsetning á Netlify:**
+- Bæta við umhverfisbreytunni `PAGESPEED_API_KEY` (Google Cloud → APIs → PageSpeed Insights API → API key, takmarkaður við HTTP referrer `innst.is/*` og `*.innst.is/*`). Án lykils virkar PageSpeed oft, en Google takmarkar fjölda fyrirspurna án lykils.
+- Forms → Submission notifications: tilkynningar fyrir formið `vefgreining` á hallo@innst.is (ef þær eru stilltar á eitt form en ekki öll).
+- Markaðssamþykki: reiturinn `tilbod` er valfrjáls og ekki forhakaður. Aðeins má senda tilboð þeim sem hökuðu við.
 
 ## Tímabundið falið
 
