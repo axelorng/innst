@@ -58,7 +58,7 @@ Vefurinn innst.is selur vandaða, sérforritaða vefi á föstu verði. Vefstofa
 - **Letur:** Manrope 800 í fyrirsögnum (letter-spacing ≈ −0.045em) og Inter í meginmáli.
 
 ### Innihald forsíðu (staðan 25. nóv. 2026, PR #12)
-- **Valmynd:** Verð, Ferlið, Kjarninn og Spurningar.
+- **Valmynd:** Verð, Vefgreining, Ferlið, Kjarninn og Spurningar.
   - Undir 640px breidd: merkið, „Bóka fund“ og valmyndarhnappur í einni línu; hlekkirnir opnast undir. Án JavaScript sjást hlekkirnir alltaf.
   - Hlekkur „Fara í efni“ birtist við Tab og efnið er í `<main id="efni">`.
   - Innri hlekkir og canonical nota slóðir án `.html` (`/personuvernd`, `/skilmalar`).
